@@ -13,8 +13,8 @@
 {{ end -}}
 [core]
 	autocrlf = input
-  editor = nvim
-  pager = delta
+	editor = nvim
+	pager = delta
 {{ if .signCommits -}}
 [commit]
 	gpgsign = true
@@ -33,40 +33,40 @@
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
 [interactive]
-  diffFilter = delta --color-only
+	diffFilter = delta --color-only
 [pager]
-  difftool = true
+	difftool = true
 [merge]
-  tool = nvimdiff
-  conflictstyle = zdiff3
+	tool = nvimdiff
+	conflictstyle = zdiff3
 [mergetool]
-  prompt = false
+	prompt = false
 [mergetool "nvimdiff"]
-  cmd = nvim -d $BASE $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'
+	cmd = nvim -d $BASE $LOCAL $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J'
 [diff]
-  tool = difft
-  colorMoved = default
+	tool = difft
+	colorMoved = default
 [difftool]
-  prompt = false
+	prompt = false
 [difftool "difft"]
-  cmd = difft --color=always "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
+	cmd = difft --color=always "$MERGED" "$LOCAL" "abcdef1" "100644" "$REMOTE" "abcdef2" "100644"
 [difftool "nvimdiff"]
-  cmd = nvim -d "$LOCAL" "$REMOTE"
+	cmd = nvim -d "$LOCAL" "$REMOTE"
 [alias]
-  showt = -c diff.external="\"difft --syntax-highlight off\"" show --ext-diff
-  difft = -c diff.external="\"difft --syntax-highlight off\"" diff
-  logt  = -c diff.external="\"difft --syntax-highlight off\"" log -p --ext-diff
-  showd = -c core.pager=delta -c delta.side-by-side=true show --no-ext-diff
-  diffd = -c core.pager=delta -c delta.side-by-side=true diff --no-ext-diff
-  logd  = -c core.pager=delta -c delta.side-by-side=true log -p --no-ext-diff
+	showt = -c diff.external="\"difft --syntax-highlight off\"" show --ext-diff
+	difft = -c diff.external="\"difft --syntax-highlight off\"" diff
+	logt  = -c diff.external="\"difft --syntax-highlight off\"" log -p --ext-diff
+	showd = -c core.pager=delta -c delta.side-by-side=true show --no-ext-diff
+	diffd = -c core.pager=delta -c delta.side-by-side=true diff --no-ext-diff
+	logd  = -c core.pager=delta -c delta.side-by-side=true log -p --no-ext-diff
 [include]
-  path = ~/.config/catppuccin.gitconfig
+	path = ~/.config/catppuccin.gitconfig
 [delta]
-  nagivate = true
-  hyperlinks = true
-  line-numbers = true
-  features = catppuccin-mocha
-  grep-output-type = ripgrep
-  grep-match-word-style = red "#403520"
-  grep-match-line-style = syntax
-  grep-file-style = bold purple
+	nagivate = true
+	hyperlinks = true
+	line-numbers = true
+	features = catppuccin-mocha
+	grep-output-type = ripgrep
+	grep-match-word-style = red "#403520"
+	grep-match-line-style = syntax
+	grep-file-style = bold purple
