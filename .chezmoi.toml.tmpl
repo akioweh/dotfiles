@@ -12,3 +12,7 @@
     signCommits = {{ $sign }}
     signingKey = {{ $signingKey | quote }}
     useUCL = {{ $ucl }}
+
+[merge]
+    command = "nvim"
+    args = ["-d", "{{ .Destination }}", "{{ .Source }}", "{{ .Target }}"]
