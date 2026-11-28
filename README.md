@@ -10,7 +10,7 @@ managed with [chezmoi](https://chezmoi.io)
   | `private_dot_config/kitty/`                             | kitty terminal                                                                        |
   | `private_dot_config/lazygit/`                           | lazygit                                                                               |
   | `private_dot_config/bat/config`                         | bat theme selection                                                                   |
-  | `private_dot_config/git/ignore`, `catppuccin.gitconfig` | global gitignore + delta theme                                                        |
+  | `private_dot_config/git/catppuccin.gitconfig`          | delta theme                                                                           |
   | `private_dot_config/gh/`                                | gh CLI settings (no auth)                                                             |
   | `private_dot_config/panache/`                           | panache                                                                               |
   | `dot_oh-my-zsh/custom/plugins/opencode/`                | opencode completion plugin                                                            |
