@@ -1,22 +1,14 @@
 managed with [chezmoi](https://chezmoi.io)
 
-## What's in here
+Stuff here are the "relatively trivial" dotfiles.
+More complicated configuration have their own repos out-of-tree:
 
-  | File                                                    | What it configures                                                                    |
-  | ------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-  | `dot_zshrc`                                             | zsh + Oh My Zsh + fzf + plugins                                                       |
-  | `private_dot_config/git/config.tmpl`                    | git identity (templated), delta, difftools, signing (opt-in), UCL credential (opt-in) |
-  | `private_dot_config/omp/`                               | oh-my-posh prompt (Catppuccin Mocha)                                                  |
-  | `private_dot_config/kitty/`                             | kitty terminal                                                                        |
-  | `private_dot_config/lazygit/`                           | lazygit                                                                               |
-  | `private_dot_config/bat/config`                         | bat theme selection                                                                   |
-  | `private_dot_config/git/catppuccin.gitconfig`          | delta theme                                                                           |
-  | `private_dot_config/gh/`                                | gh CLI settings (no auth)                                                             |
-  | `private_dot_config/panache/`                           | panache                                                                               |
-  | `dot_oh-my-zsh/custom/plugins/opencode/`                | opencode completion plugin                                                            |
+- [editor (nvim)](https://github.com/akioweh/nvim)
+- [keyboard (zmk)](https://github.com/akioweh/k2-zmk-config)
+- [llm harness (pi)](https://github.com/akioweh/pi-config)
 
 ## Apply on a new machine
 
 ```sh
-sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply <github-username>/dotfiles
+sh -c "$(curl -fsLS https://get.chezmoi.io)" -- init --apply akioweh/dotfiles
 ```
