@@ -1,4 +1,53 @@
+import ctypes
+import errno
+import os
+import tempfile
+from functools import wraps
+
+from kitty import logout_session
 from kitty.fast_data_types import IMPERATIVE_CLOSE_REQUESTED, add_timer
+
+
+def install_atomic_snapshot_writer():
+    """
+    Write in a temporary location, then atomically swap.
+    Kinda complicated and filesystem-dependent due to snapshots being whole directory trees.
+    """
+    save_snapshot = logout_session.save_snapshot
+
+    renameat2 = ctypes.CDLL(None, use_errno=True).renameat2
+    renameat2.argtypes = (
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_int,
+        ctypes.c_char_p,
+        ctypes.c_uint,
+    )
+    AT_FDCWD, RENAME_EXCHANGE = -100, 2
+
+    def atomic_replace_dir(src, dst):
+        if (
+            renameat2(
+                AT_FDCWD, os.fsencode(src), AT_FDCWD, os.fsencode(dst), RENAME_EXCHANGE
+            )
+            == 0
+        ):
+            return
+        err = ctypes.get_errno()
+        if err != errno.ENOENT:
+            raise OSError(err, os.strerror(err), dst)
+        os.rename(src, dst)
+
+    @wraps(save_snapshot)
+    def atomic_save(base, pid, *args, **kwargs):
+        os.makedirs(base, mode=0o700, exist_ok=True)
+        path = os.path.join(base, str(pid))
+        with tempfile.TemporaryDirectory(prefix=".checkpoint-", dir=base) as staging:
+            new = save_snapshot(staging, pid, *args, **kwargs)
+            atomic_replace_dir(new, path)
+        return path
+
+    logout_session.save_snapshot = atomic_save
 
 
 def checkpoint(boss):
@@ -11,6 +60,8 @@ def checkpoint(boss):
 
 
 def on_load(boss, data):
+    install_atomic_snapshot_writer()
+    add_timer(lambda timer_id: checkpoint(boss), 0.1, False)
     add_timer(lambda timer_id: checkpoint(boss), 15.0, True)
 
     # wrapper around internal hook: save session when last window quits
