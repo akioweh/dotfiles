@@ -79,6 +79,14 @@ def on_load(boss, data):
     boss.mark_os_window_for_close = mark_os_window_for_close
 
 
+def on_close(boss, window, data):
+    if data["reason"] == "window":
+        # Shell exit bypasses the OS-window close hook, but the pane is still serializable here.
+        windows = boss.all_windows
+        if next(windows, None) is window and next(windows, None) is None:
+            checkpoint(boss)
+
+
 def on_quit(boss, window, data):
     if data["confirmed"]:
         checkpoint(boss)
