@@ -32,6 +32,7 @@ gui:
       # - '󱑕 '
       # - '󱑖 '
     rate: 50
+
 git:
   # Array of pagers. Each entry has the following format:
   #
@@ -65,9 +66,11 @@ git:
   # (This should really be under 'gui', not 'git')
   parseEmoji: false
   overrideGpg: true
+
 # If true, exit Lazygit when the user presses escape in a context where there is
 # nothing to cancel/close
 quitOnTopLevelReturn: true
+
 # Config relating to things outside of Lazygit like how files are opened,
 # copying to clipboard, etc
 os:
@@ -82,8 +85,10 @@ os:
   # available in the `:` command prompt or even in custom commands.
   # See https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md#using-aliases-or-functions-in-shell-commands
   shellFunctionsFile: ""
+
 # If true, don't display introductory popups upon opening Lazygit.
 disableStartupPopups: true
+
 # See https://github.com/jesseduffield/lazygit/blob/master/docs/Custom_Command_Keybindings.md
 customCommands:
   - key: "P"
@@ -96,8 +101,11 @@ customCommands:
         key: "PRNumber"
         initialValue: ""
     loadingText: "Fetching PR..."
+
 # See https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md#custom-pull-request-urls
 services: {}
+
+# See https://github.com/jesseduffield/lazygit/blob/master/docs/keybindings/Custom_Keybindings.md
 keybinding:
   universal:
     prevItem-alt: k
