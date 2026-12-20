@@ -1,7 +1,7 @@
 $schema: https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json
 version: 4
 console_title_template: "{{ .Folder }}"
-enable_cursor_positioning: true
+enable_cursor_positioning: false
 shell_integration: true
 async: true
 streaming: 50
