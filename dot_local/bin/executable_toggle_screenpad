@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+set -e
+
+SP_POWER="/sys/class/backlight/asus_screenpad/bl_power"
+
+CURRENT=$(cat "$SP_POWER")
+
+# 0 -> on; 4 -> off
+if [ "$CURRENT" = "0" ]; then
+  gdctl set --logical-monitor --primary --monitor eDP-1 --for-lease-monitor DP-1
+  echo 4 >"$SP_POWER"
+else
+  echo 0 >"$SP_POWER"
+  gdctl set --logical-monitor --primary --monitor eDP-1 --logical-monitor --monitor DP-1 --below eDP-1
+fi
