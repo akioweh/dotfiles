@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+
+# 1. Search for text in files using Ripgrep
+# 2. Interactively restart Ripgrep with reload action
+# 3. Open the file in nvim
+#
+# Pass extra rg args after ` -- `:
+#   foo               -> search "foo"
+#   foo -- -t lua     -> search "foo", restricted to lua files
+#   foo -- -g '*.zig' -> search "foo" in *.zig (unquoted glob also fine)
+
+rg_search() {
+  local input=$1 query rest
+  local -a args
+  if [[ $input == *" -- "* ]]; then
+    query=${input%% -- *} # everything before the first ` -- `
+    rest=${input#* -- }   # everything after it
+  else
+    query=$input
+    rest=
+  fi
+  read -ra args <<<"$rest" # word-split, no glob/quote expansion
+  rg --column --line-number --no-heading --color=always --smart-case \
+    "${args[@]}" -- "$query"
+}
+export -f rg_search
+
+# --bind "change:reload:sleep 0.1; rg_search {q} || true" \
+
+INITIAL_QUERY="${*:-}"
+SHELL=bash fzf --ansi --disabled --query "$INITIAL_QUERY" \
+  --bind "start,change:reload:rg_search {q} || true" \
+  --bind 'enter:become(nvim {1} +{2})' \
+  --delimiter : \
+  --preview 'bat --color=always {1} --highlight-line {2}' \
+  --preview-window '+{2}/2' # scroll line to middle of screen
