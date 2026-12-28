@@ -68,7 +68,7 @@ plugins=(
   zsh-interactive-cd
   python
   safe-paste
-  opencode # custom, generated opencode completion
+  opencode
   zsh-autosuggestions
   zsh-syntax-highlighting
   history-substring-search
