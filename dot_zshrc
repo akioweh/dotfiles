@@ -54,9 +54,6 @@ COMPLETION_WAITING_DOTS="true"
 
 # ===== PLUGINS =====
 
-# load zsh-completions (on arch extra)
-fpath=($ZSH/custom/plugins/zsh-completions/src $fpath)
-
 zstyle ':omz:plugins:fnm' autostart yes
 
 plugins=(
