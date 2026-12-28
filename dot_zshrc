@@ -56,11 +56,13 @@ COMPLETION_WAITING_DOTS="true"
 
 zstyle ':omz:plugins:fnm' autostart yes
 
+export ZOXIDE_CMD_OVERRIDE=j
+
 plugins=(
   fzf
   extract
   universalarchive
-  z
+  zoxide
   kitty
   copypath
   fnm
