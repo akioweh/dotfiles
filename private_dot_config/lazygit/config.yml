@@ -112,22 +112,17 @@ services: {}
 # See https://github.com/jesseduffield/lazygit/blob/master/docs/keybindings/Custom_Keybindings.md
 keybinding:
   universal:
-    prevItem-alt: k
-    nextItem-alt: ;
+    prevItem: [<up>, k]
+    nextItem: [<down>, ;]
     prevPage: ","
     nextPage: .
     scrollLeft: J
     scrollRight: L
-    prevBlock: <left>
-    nextBlock: <right>
-    prevBlock-alt: j
-    nextBlock-alt: l
-    confirmInEditor: <a-enter>
-    scrollUpMain: <pgup>
-    scrollDownMain: <pgdown>
-    scrollUpMain-alt1: <c-k>
-    scrollDownMain-alt1: <c-d>
-    scrollUpMain-alt2: <c-u>
+    prevBlock: [<left>, j, <backtab>]
+    nextBlock: [<right>, l, <tab>]
+    confirmInEditor: [<a-enter>, <ctrl+s>]
+    scrollUpMain: [<pgup>, <c-k>, <c-u>]
+    scrollDownMain: [<pgdown>, <c-d>]
   commits:
     # why can't lazygit support more alt-keys?
     moveDownCommit: <c-j>
