@@ -30,7 +30,7 @@ export -f rg_search
 INITIAL_QUERY="${*:-}"
 SHELL=bash fzf --ansi --disabled --query "$INITIAL_QUERY" \
   --bind "start,change:reload:rg_search {q} || true" \
-  --bind 'enter:become(nvim {1} +{2})' \
+  --bind 'enter:become(nvim +{2} -- {1})' \
   --delimiter : \
-  --preview 'bat --color=always {1} --highlight-line {2}' \
+  --preview 'bat --color=always --highlight-line {2} -- {1}' \
   --preview-window '+{2}/2' # scroll line to middle of screen
