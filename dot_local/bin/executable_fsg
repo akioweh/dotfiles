@@ -19,13 +19,11 @@ rg_search() {
     query=$input
     rest=
   fi
-  read -ra args <<<"$rest" # word-split, no glob/quote expansion
+  read -ra args <<<"$rest"
   rg --column --line-number --no-heading --color=always --smart-case \
     "${args[@]}" -- "$query"
 }
 export -f rg_search
-
-# --bind "change:reload:sleep 0.1; rg_search {q} || true" \
 
 INITIAL_QUERY="${*:-}"
 SHELL=bash fzf --ansi --disabled --query "$INITIAL_QUERY" \
